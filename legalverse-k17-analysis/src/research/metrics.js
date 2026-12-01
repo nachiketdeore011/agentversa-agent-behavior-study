@@ -25,7 +25,7 @@ export function dashboardMetrics(store, trackId) {
   return {
     trackId,
     scenarios: scenarios.length,
-    predictions: predictions.length,
+    predictions: predictions.filter((prediction) => prediction.recordType !== 'aggregate-source-document').length,
     observations: observations.filter((item) => ['Recorded', 'Reviewed', 'Verified'].includes(item.status)).length,
     evaluations: evaluated.length,
     pendingEvaluations: evaluations.filter((item) => !['Verified', 'Human Reviewed'].includes(item.status)).length,
@@ -38,6 +38,7 @@ export function dashboardMetrics(store, trackId) {
     claimsWithoutEvidence: claims.filter((claim) => !mappedClaimIds.has(claim.id)).length,
     pendingReview: evidence.filter((item) => ['Unverified', 'Under Review'].includes(item.verificationStatus)).length,
     pendingObservations: predictions.filter((prediction) => (
+      prediction.recordType !== 'aggregate-source-document' &&
       prediction.scenarioId &&
       prediction.scenarioId !== 'multiple' &&
       !observations.some((observation) => observation.scenarioId === prediction.scenarioId)
