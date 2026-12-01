@@ -142,7 +142,10 @@ export function normalizeResearchStore(input) {
     ...candidate,
     schemaVersion: 2,
     researchTracks: Array.isArray(candidate.researchTracks)
-      ? mergeSeededRecords(defaults.researchTracks, candidate.researchTracks, 'researchTracks')
+      ? [...new Map([
+          ...defaults.researchTracks.map((track) => [track.id, track]),
+          ...candidate.researchTracks.filter((track) => track && track.id).map((track) => [track.id, { ...defaults.researchTracks.find((item) => item.id === track.id), ...track }]),
+        ]).values()]
       : defaults.researchTracks,
     progress: { ...defaults.progress, ...(candidate.progress || {}) },
   }
