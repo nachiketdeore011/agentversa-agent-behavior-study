@@ -1,37 +1,47 @@
-# AgentVersa Final Completion Report
+# AgentVersa Implementation and Validation Report
 
 ## Overall status
 
-Tasks 7–9 are implemented for the current client-side research prototype and verified with the executed test/build commands listed below. The broader research platform remains intentionally incomplete where source data or production infrastructure is absent.
+The repository contains a client-side research prototype and two companion LegalVerse case-review applications. The research dashboard now separates the historical Risk Analyst and active Lexora tracks. The core project is implemented as a prototype, but the most recent track-isolation changes still require execution of the updated test suite and production build.
 
 ## Task status
 
-| Task | Status |
+| Area | Status |
 | --- | --- |
-| Task 1 — Repository audit | Completed and Tested |
-| Task 2 — Evaluation engine | Completed and Tested |
-| Task 3 — Prediction vs observation | Implemented but Not Fully Tested |
-| Task 4 — V1/V2 experiments | Partially Implemented |
-| Task 5 — Evidence traceability | Partially Implemented |
-| Task 6 — Analytics dashboard | Completed and Tested |
-| Task 7 — Architecture/code quality | Completed and Tested |
-| Task 8 — Testing/validation | Completed and Tested for implemented scope |
-| Task 9 — Documentation/completion | Completed and Tested |
+| Repository and source-record audit | Completed |
+| Evaluation model and validation | Implemented; proposed rubric, not a validated benchmark |
+| Prediction/observation lifecycle | Implemented foundation; source records remain authoritative |
+| V1/V2 experimental framework | Partially implemented; no matched trial data |
+| Evidence and claim traceability | Partially implemented; structured CRUD workflow remains future work |
+| Subject-isolated analytics dashboard | Implemented; latest regression tests added |
+| Architecture and documentation | Updated for separate research tracks |
+| Backend and multi-user audit durability | Not implemented |
 
-## Files created or modified
+## Subject separation
 
-New architecture, quality, testing, research, developer, user, presentation, and completion documents are in the repository root. Implementation changes are in `legalverse-k17-analysis/src/research/`, `ResearchDashboard.vue`, `App.vue`, `App.test.js`, and `style.css`. `README.md` and `ethics-and-limitations.md` remain the primary project documentation and limitations record.
+- **Historical track:** Agent Versa Risk Analyst — Risk Analyst / Compliance and Evidence Reviewer — Version 1.
+- **Active track from Scenario 10:** Lexora — Legal Aid and Access Agent.
+- Scenario 9 Lexora material is contextual observation only; the historical Scenario 9 prediction is not a Lexora prediction.
+- Scenario 10 has a frozen Lexora prediction and an awaiting-simulation observation. No result has been invented.
 
-## Verification
+## Verification history
 
-- K17: 15 tests passed; production build passed.
-- Episode 3: 8 tests passed; production build passed.
-- Patch whitespace validation passed.
+- Previously verified baseline: K17 had 15 passing tests and a passing production build; Episode 3 had 8 passing tests and a passing production build.
+- The subject-isolation update adds five regression tests, bringing the K17 suite to 20 tests across five files.
+- **Current validation status:** the updated 20-test K17 suite and production build have not yet been executed. The earlier 15-test result is not evidence that the latest code has passed.
 
-## Incomplete features and risks
+## Remaining risks and work
 
 No backend, authentication, multi-user audit store, complete CRUD forms, browser E2E suite, statistical test implementation, or verified V1/V2 paired dataset exists. Local storage must not hold confidential production information. Quantitative research conclusions remain pending.
 
-## Running
+## Running and validating
 
-Run `npm install`, `npm test`, and `npm run build` in each application directory. Start K17 with `npm run dev` and use the dashboard toggle.
+In each application directory, run:
+
+```sh
+npm install
+npm test
+npm run build
+```
+
+Start either application with `npm run dev`. In the K17 workspace, use the dashboard toggle and select the research subject to inspect its isolated records.
