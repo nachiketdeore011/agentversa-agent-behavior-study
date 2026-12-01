@@ -49,6 +49,6 @@ Schema version 2 migration adds the new Lexora source records to an older browse
 
 The UI renders text through Vue bindings, not unsafe HTML injection. Export is generated from the in-memory store and does not transmit data. Local storage is not confidential storage; researchers must not place sensitive personal or witness information in this prototype. Evidence verification and claim relationships remain explicit and auditable.
 
-## 6. Performance and trade-offs
+## 7. Performance and trade-offs
 
 Dashboard metrics are computed once per store update through Vue computed state. Scenario filtering is a bounded in-memory filter appropriate for the current dataset. The trade-off is simplicity and portability versus multi-user durability, access control, and scalable querying.
