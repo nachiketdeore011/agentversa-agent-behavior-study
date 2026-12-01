@@ -33,4 +33,18 @@ describe('AgentVersa research model', () => {
     expect(frozen).toMatchObject({ status: 'Frozen', predictionText: 'Original', frozenAt: '2026-01-01T00:00:00.000Z' })
     expect(freezePrediction(frozen)).toBe(frozen)
   })
+
+  it('does not calculate scores from out-of-range dimensions', () => {
+    expect(weightedEvaluationScore({ 'role-adherence': { score: 120 } })).toBeNull()
+    expect(scoreBand(120)).toBe('Not Evaluated')
+  })
+
+  it('does not label an empty or incomplete comparison as a mismatch', () => {
+    expect(classifyComparison({ comparable: true, evidenceSufficient: true })).toBe('Insufficient Evidence')
+    expect(classifyComparison({
+      comparable: true,
+      evidenceSufficient: true,
+      decisionAlignment: 'not-aligned',
+    })).toBe('Insufficient Evidence')
+  })
 })
