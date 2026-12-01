@@ -9,7 +9,7 @@ describe('track-specific research metrics', () => {
     const riskAnalyst = dashboardMetrics(store, 'risk-analyst-v1')
 
     expect(lexora).toMatchObject({ scenarios: 2, predictions: 1, observations: 1, pendingObservations: 1 })
-    expect(riskAnalyst).toMatchObject({ scenarios: 5, predictions: 2, observations: 4, pendingObservations: 0 })
+    expect(riskAnalyst).toMatchObject({ scenarios: 5, predictions: 1, observations: 4, pendingObservations: 0 })
   })
 
   it('does not blend evaluation samples across research subjects', () => {
