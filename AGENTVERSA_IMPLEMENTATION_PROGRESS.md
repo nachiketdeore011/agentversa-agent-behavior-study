@@ -20,7 +20,7 @@
 
 ## Current validation status
 
-The updated K17 suite now contains 20 tests across five files. The latest suite and production build still need to be run; the earlier passing baseline predates the latest changes. No new behavioral outcome or quantitative research result has been fabricated.
+The updated K17 suite now contains 21 tests across five files. The latest suite and production build still need to be run; the earlier passing baseline predates the latest changes. No new behavioral outcome or quantitative research result has been fabricated.
 
 ## Remaining work
 
