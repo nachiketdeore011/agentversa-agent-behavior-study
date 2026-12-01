@@ -1,4 +1,6 @@
-# AgentVersa Agent Behavior Study — Final Research Report
+# Historical Research Report — Agent Versa Risk Analyst
+
+> **Research-track boundary:** This report documents the historical Agent Versa Risk Analyst / Compliance and Evidence Reviewer Version 1 track. It is not a report on Lexora and does not include the active Lexora research scope beginning with Scenario 10. The historical records are retained without retroactive reassignment.
 
 ## Abstract
 
