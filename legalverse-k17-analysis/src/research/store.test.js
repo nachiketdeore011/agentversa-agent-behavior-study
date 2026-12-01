@@ -4,7 +4,8 @@ import { emptyResearchStore, loadResearchStore, normalizeResearchStore, saveRese
 describe('research store', () => {
   it('normalizes malformed collection values without discarding valid records', () => {
     const normalized = normalizeResearchStore({ predictions: [{ id: 'p-1' }], evidence: 'invalid', progress: { evaluations: 'Awaiting Review' } })
-    expect(normalized.predictions).toEqual([{ id: 'p-1' }])
+    expect(normalized.predictions.find((item) => item.id === 'p-1')).toMatchObject({ id: 'p-1', trackId: 'risk-analyst-v1' })
+    expect(normalized.predictions.some((item) => item.id === 'prediction-scenario-10-lexora')).toBe(true)
     expect(normalized.evidence).toEqual([])
     expect(normalized.progress.evaluations).toBe('Awaiting Review')
   })
