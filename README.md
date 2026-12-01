@@ -72,15 +72,15 @@ The findings below refer to the earlier Agent Versa Risk Analyst research track 
 
 ## Research platform
 
-The K17 Vue application includes an **Open research dashboard** action. It preserves the existing case-review view and adds:
+The K17 Vue companion application includes an **Open research dashboard** action. It preserves the Episode 2 case-review view and adds a research workspace with an explicit subject selector:
 
-- stored-data overview metrics and scenario status,
-- eight-dimension evaluation summaries with transparent missing data,
-- prediction/observation comparison classifications,
-- V1/V2 experiment and evidence/claim registry foundations,
-- progress tracking and JSON export.
+- **Active — Lexora** is the default view, reflecting the official research subject from Scenario 10 onward.
+- **Historical — Agent Versa Risk Analyst** remains available as a separate Version 1 track.
+- Scenario, prediction, observation, evaluation, experiment, evidence, claim, and comparison metrics are filtered by the selected track; the dashboard does not combine the two agents into one behavioral score.
+- Scenario 9 appears under Lexora only as contextual observed behavior. Its historical pre-simulation prediction belongs to the Risk Analyst track and is not scored as a Lexora prediction match.
+- Scenario 10 has a frozen Lexora prediction and an awaiting-simulation observation status. No outcome or evaluation is seeded.
 
-The browser store is seeded only from repository documents that already exist. Evaluations, experiments, evidence records, claims, mappings, and comparisons are empty until a researcher records them. This is intentional: the dashboard does not fabricate scores, agent responses, evidence, or experimental results.
+The browser store is migrated to schema version 2 and merges newly documented source records into an older saved store without replacing researcher-entered records. Ambiguous structured records are marked unassigned and excluded from subject-specific metrics until reviewed. Evaluations, experiments, evidence records, claims, mappings, and comparisons remain empty until a researcher records them; no scores, agent responses, evidence, or outcomes are fabricated.
 
 ### Run the applications
 
