@@ -5,7 +5,7 @@ function forTrack(records, trackId) {
 }
 
 function unassignedCount(store) {
-  return ['evaluations', 'comparisons', 'experiments', 'evidence', 'claims', 'claimEvidence', 'auditTrail']
+  return ['scenarios', 'predictions', 'observations', 'evaluations', 'comparisons', 'experiments', 'evidence', 'claims', 'claimEvidence', 'auditTrail']
     .reduce((count, key) => count + store[key].filter((record) => !record.trackId || record.trackId === 'unassigned').length, 0)
 }
 
