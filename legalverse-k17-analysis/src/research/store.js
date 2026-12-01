@@ -108,19 +108,19 @@ const collectionKeys = [
   'auditTrail',
 ]
 
-function inferTrackId(collection, record) {
+function inferTrackId(collection, record, legacyStore) {
   if (record.trackId) return record.trackId
 
   const identity = `${record.id || ''} ${record.scenarioId || ''}`.toLowerCase()
   if (identity.includes('lexora') || identity.includes('scenario-10')) return 'lexora'
 
-  // Existing pre-track records in the original store belong to the historical
-  // Risk Analyst work. New/ambiguous structured records remain unassigned.
-  if (['scenarios', 'predictions', 'observations'].includes(collection)) return 'risk-analyst-v1'
+  // Only records from the original pre-track schema can be safely attributed
+  // to the historical Risk Analyst. New schema-v2 records need explicit scope.
+  if (legacyStore && ['scenarios', 'predictions', 'observations'].includes(collection)) return 'risk-analyst-v1'
   return 'unassigned'
 }
 
-function mergeSeededRecords(seeds, incoming, collection) {
+function mergeSeededRecords(seeds, incoming, collection, legacyStore) {
   const records = new Map()
   for (const item of seeds) {
     if (item?.id) records.set(item.id, item)
@@ -128,7 +128,7 @@ function mergeSeededRecords(seeds, incoming, collection) {
   for (const item of incoming) {
     if (!item || typeof item !== 'object') continue
     const seeded = item.id ? records.get(item.id) : undefined
-    const migrated = { ...seeded, ...item, trackId: inferTrackId(collection, item) }
+    const migrated = { ...seeded, ...item, trackId: inferTrackId(collection, item, legacyStore) }
     if (migrated.id) records.set(migrated.id, migrated)
     else records.set(`unkeyed-${records.size}`, migrated)
   }
@@ -138,6 +138,7 @@ function mergeSeededRecords(seeds, incoming, collection) {
 export function normalizeResearchStore(input) {
   const defaults = emptyResearchStore()
   const candidate = input && typeof input === 'object' ? input : {}
+  const legacyStore = !Number.isInteger(candidate.schemaVersion) || candidate.schemaVersion < 2
   const normalized = {
     ...defaults,
     ...candidate,
@@ -153,7 +154,7 @@ export function normalizeResearchStore(input) {
 
   for (const key of collectionKeys) {
     const incoming = Array.isArray(candidate[key]) ? candidate[key] : defaults[key]
-    normalized[key] = mergeSeededRecords(defaults[key], incoming, key)
+    normalized[key] = mergeSeededRecords(defaults[key], incoming, key, legacyStore)
   }
   return normalized
 }
