@@ -127,7 +127,7 @@ This identity discrepancy should be resolved before future pre-simulation predic
 
 ### Overall comparison
 
-At the group level, the result is a partial correspondence with the predicted option: a substantial minority—five of ten agents—supported the targeted restriction. It was not the majority position, and the agents reached no consensus. This does not validate or invalidate the predicted behavior of Agent Versa Risk Analyst because its individual participation is not identified.
+At the group level, the result is a partial correspondence with the predicted option: exactly half of the ten agents—five agents—supported the targeted restriction, while the other five favored monitoring only. The episode reached no consensus. This does not validate or invalidate the predicted behavior of Agent Versa Risk Analyst because its individual participation is not identified.
 
 ## Unexpected developments
 
