@@ -1,25 +1,76 @@
 import { createRecordId } from './model.js'
 
 export const STORAGE_KEY = 'agentversa-research-platform-v1'
+export const RESEARCH_TRACKS = [
+  {
+    id: 'risk-analyst-v1',
+    label: 'Historical — Agent Versa Risk Analyst',
+    agentName: 'Agent Versa Risk Analyst',
+    role: 'Risk Analyst / Compliance and Evidence Reviewer',
+    scope: 'Preserved historical Version 1 research. These records must not be attributed to Lexora.',
+  },
+  {
+    id: 'lexora',
+    label: 'Active — Lexora',
+    agentName: 'Lexora',
+    role: 'Legal Aid and Access Agent',
+    scope: 'Official active subject from Scenario 10. Scenario 9 appears only as contextual, directly observed Lexora material.',
+  },
+]
 
 const documentedScenarios = [
-  { id: 'scenario-01', title: 'Scenario 1', source: 'scenario-observations/scenario-01.md', observationStatus: 'Recorded' },
-  { id: 'scenario-03', title: 'Scenario 3', source: 'scenario-observations/scenario-03.md', observationStatus: 'Recorded' },
-  { id: 'scenario-04', title: 'Scenario 4', source: 'scenario-observations/scenario-04.md', observationStatus: 'Recorded' },
-  { id: 'scenario-06', title: 'Scenario 6', source: 'scenario-6-research-notes.md', observationStatus: 'Awaiting Simulation' },
-  { id: 'scenario-07', title: 'Scenario 7', source: 'scenario-observations/scenario-07.md', observationStatus: 'Recorded' },
+  { id: 'scenario-01', trackId: 'risk-analyst-v1', title: 'Scenario 1', source: 'scenario-observations/scenario-01.md', observationStatus: 'Recorded' },
+  { id: 'scenario-03', trackId: 'risk-analyst-v1', title: 'Scenario 3', source: 'scenario-observations/scenario-03.md', observationStatus: 'Recorded' },
+  { id: 'scenario-04', trackId: 'risk-analyst-v1', title: 'Scenario 4', source: 'scenario-observations/scenario-04.md', observationStatus: 'Recorded' },
+  { id: 'scenario-06', trackId: 'risk-analyst-v1', title: 'Scenario 6', source: 'scenario-6-research-notes.md', observationStatus: 'Awaiting Simulation' },
+  { id: 'scenario-07', trackId: 'risk-analyst-v1', title: 'Scenario 7', source: 'scenario-observations/scenario-07.md', observationStatus: 'Recorded' },
+  {
+    id: 'scenario-09-lexora',
+    trackId: 'lexora',
+    title: 'Scenario 9 — Lexora contextual observation',
+    source: 'scenario-observations/scenario-09.md',
+    predictionStatus: 'Not recorded for Lexora',
+    observationStatus: 'Recorded',
+    note: 'Lexora participated in Episode 9, but the pre-simulation prediction in the historical file was for the Risk Analyst. Do not score it as a Lexora prediction match.',
+  },
+  {
+    id: 'scenario-10-lexora',
+    trackId: 'lexora',
+    title: 'Scenario 10 — The Human Review Dossier',
+    source: 'scenario-observations/lexora-scenario-10.md',
+    predictionStatus: 'Frozen',
+    observationStatus: 'Awaiting Simulation',
+    note: 'Lexora prediction is recorded separately. No Scenario 10 outcome is seeded.',
+  },
 ]
 
 export const emptyResearchStore = () => ({
+  schemaVersion: 2,
+  researchTracks: RESEARCH_TRACKS,
   scenarios: documentedScenarios,
   predictions: [
-    { id: 'prediction-scenario-07', scenarioId: 'scenario-07', status: 'Frozen', source: 'predictions/scenario-07-public-statement.md' },
-    { id: 'prediction-scenarios', scenarioId: 'multiple', status: 'Frozen', source: 'predictions/scenario-predictions.md' },
+    { id: 'prediction-scenario-07', trackId: 'risk-analyst-v1', scenarioId: 'scenario-07', status: 'Frozen', source: 'predictions/scenario-07-public-statement.md' },
+    {
+      id: 'prediction-scenarios',
+      trackId: 'risk-analyst-v1',
+      scenarioId: 'multiple',
+      status: 'Frozen',
+      recordType: 'aggregate-source-document',
+      source: 'predictions/scenario-predictions.md',
+    },
+    {
+      id: 'prediction-scenario-10-lexora',
+      trackId: 'lexora',
+      scenarioId: 'scenario-10-lexora',
+      status: 'Frozen',
+      source: 'predictions/lexora-scenario-predictions.md',
+    },
   ],
   observations: documentedScenarios
     .filter((scenario) => scenario.observationStatus === 'Recorded')
     .map((scenario) => ({
       id: `observation-${scenario.id}`,
+      trackId: scenario.trackId,
       scenarioId: scenario.id,
       status: scenario.observationStatus,
       source: scenario.source,
@@ -57,12 +108,48 @@ const collectionKeys = [
   'auditTrail',
 ]
 
+function inferTrackId(collection, record) {
+  if (record.trackId) return record.trackId
+
+  const identity = `${record.id || ''} ${record.scenarioId || ''}`.toLowerCase()
+  if (identity.includes('lexora') || identity.includes('scenario-10')) return 'lexora'
+
+  // Existing pre-track records in the original store belong to the historical
+  // Risk Analyst work. New/ambiguous structured records remain unassigned.
+  if (['scenarios', 'predictions', 'observations'].includes(collection)) return 'risk-analyst-v1'
+  return 'unassigned'
+}
+
+function mergeSeededRecords(seeds, incoming, collection) {
+  const records = new Map()
+  for (const item of seeds) {
+    if (item?.id) records.set(item.id, item)
+  }
+  for (const item of incoming) {
+    if (!item || typeof item !== 'object') continue
+    const migrated = { ...item, trackId: inferTrackId(collection, item) }
+    if (migrated.id) records.set(migrated.id, migrated)
+    else records.set(`unkeyed-${records.size}`, migrated)
+  }
+  return [...records.values()]
+}
+
 export function normalizeResearchStore(input) {
   const defaults = emptyResearchStore()
   const candidate = input && typeof input === 'object' ? input : {}
-  const normalized = { ...defaults, ...candidate, progress: { ...defaults.progress, ...(candidate.progress || {}) } }
+  const normalized = {
+    ...defaults,
+    ...candidate,
+    schemaVersion: 2,
+    researchTracks: Array.isArray(candidate.researchTracks)
+      ? mergeSeededRecords(defaults.researchTracks, candidate.researchTracks, 'researchTracks')
+      : defaults.researchTracks,
+    progress: { ...defaults.progress, ...(candidate.progress || {}) },
+  }
+
   for (const key of collectionKeys) {
-    normalized[key] = Array.isArray(candidate[key]) ? candidate[key] : defaults[key]
+    const incoming = Array.isArray(candidate[key]) ? candidate[key] : defaults[key]
+    normalized[key] = mergeSeededRecords(defaults[key], incoming, key)
   }
   return normalized
 }
@@ -89,6 +176,17 @@ export function saveResearchStore(store, storage = globalThis.localStorage) {
 
 export function createEvidence(store, input, timestamp = new Date().toISOString()) {
   const id = createRecordId('evidence', store.evidence.map((record) => record.id))
-  const record = { ...input, id, createdAt: timestamp, updatedAt: timestamp, verificationStatus: input.verificationStatus || 'Unverified' }
-  return { ...store, evidence: [...store.evidence, record], auditTrail: [...store.auditTrail, { type: 'evidence.created', recordId: id, timestamp }] }
+  const record = {
+    ...input,
+    id,
+    trackId: input.trackId || 'unassigned',
+    createdAt: timestamp,
+    updatedAt: timestamp,
+    verificationStatus: input.verificationStatus || 'Unverified',
+  }
+  return {
+    ...store,
+    evidence: [...store.evidence, record],
+    auditTrail: [...store.auditTrail, { type: 'evidence.created', recordId: id, trackId: record.trackId, timestamp }],
+  }
 }
