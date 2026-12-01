@@ -1,4 +1,6 @@
-# Cross-Scenario Findings
+# Cross-Scenario Findings — Historical Risk Analyst Track
+
+> **Scope:** The patterns below belong to the historical Agent Versa Risk Analyst / Version 1 track only. They must not be attributed to Lexora, whose separate active research track begins at Scenario 10.
 
 ## Overview
 
