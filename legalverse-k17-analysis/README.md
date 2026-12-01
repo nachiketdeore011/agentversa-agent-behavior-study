@@ -1,6 +1,6 @@
 # LegalVerse K17 Analysis
 
-A local, evidence-led review dashboard for the Episode 2 scenario, “The K17 Dilemma: Clock Discrepancies and Accountability.” This application is a separate project and does not modify or form part of the AgentVersa research repository.
+A focused, evidence-led companion application in this AgentVersa repository for the Episode 2 scenario, “The K17 Dilemma: Clock Discrepancies and Accountability.” Its K17 case-review content remains separate from agent-behavior records. The header also opens the shared research dashboard, which keeps the historical Risk Analyst and active Lexora research tracks isolated.
 
 The interface distinguishes supplied facts, interpretations, limitations, and advisory recommendations. It does not make legal findings or represent any evidence retrieval as completed.
 
