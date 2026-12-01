@@ -18,6 +18,14 @@ The existing repository contained two intentionally separate Vue case-review app
 
 No new dependency was introduced. Existing Vue, Vitest, Vue Test Utils, jsdom, and Vite remain in use. Dashboard calculations are computed and filtering is local because the current research dataset is small.
 
+## Subject-isolation improvements
+
+- Added explicit historical Risk Analyst and active Lexora research tracks.
+- Added a subject selector and track-scoped metrics so one agent's records cannot silently affect another agent's dashboard counts or dimension averages.
+- Added a schema-versioned migration that preserves existing browser records, inserts new source-backed Lexora records, and marks ambiguous records unassigned.
+- Corrected pending-observation counting so an aggregate multi-scenario source document is not treated as one unresolved scenario prediction.
+- Tightened score and comparison handling so out-of-range scores and incomplete comparison records do not become misleading results.
+
 ## Remaining technical debt
 
 There is no backend, authentication, schema migration system, multi-user conflict resolution, statistical test implementation, or complete form workflow for entering every record type. These are documented limitations, not silently implied capabilities.
