@@ -40,9 +40,9 @@ The tests cover the existing K17 view, dashboard rendering, evaluation math, inv
 
 ## Additional regression coverage added
 
-The subject-isolation update adds five tests covering legacy-store migration, track-specific dashboard counts, separation of evaluation samples, invalid score rejection, and incomplete-comparison classification. The K17 suite now contains 21 tests across five test files.
+The subject-isolation update adds five tests covering legacy-store migration, track-specific dashboard counts, separation of evaluation samples, invalid score rejection, and incomplete-comparison classification. The K17 suite now contains 20 tests across five test files.
 
-**Validation status:** the previously recorded 15-test passing run predates these latest changes. The new 20-test suite and production build still require execution; the earlier passing result must not be treated as verification of the updated code.
+**Validation status:** the previously recorded 15-test passing run predates these latest changes. The updated 20-test suite and production build still require execution; the earlier passing result must not be treated as verification of the updated code.
 
 ## Known gaps
 
