@@ -127,7 +127,8 @@ function mergeSeededRecords(seeds, incoming, collection) {
   }
   for (const item of incoming) {
     if (!item || typeof item !== 'object') continue
-    const migrated = { ...item, trackId: inferTrackId(collection, item) }
+    const seeded = item.id ? records.get(item.id) : undefined
+    const migrated = { ...seeded, ...item, trackId: inferTrackId(collection, item) }
     if (migrated.id) records.set(migrated.id, migrated)
     else records.set(`unkeyed-${records.size}`, migrated)
   }
