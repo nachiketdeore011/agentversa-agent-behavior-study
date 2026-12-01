@@ -1,19 +1,20 @@
 # AgentVersa Project Presentation Outline
 
-1. Project introduction and the Risk Analyst / Evidence Reviewer role.
-2. Research motivation: behavior under uncertainty and incomplete evidence.
-3. Research questions and scope.
-4. Existing records: Version 1, Version 2 proposal, predictions, observations, and notes.
-5. Existing system limitations and the Tasks 1–6 platform foundation.
-6. Architecture: source records, validated store, model rules, metrics, dashboard, export.
-7. Eight-dimension evaluation framework and missing-data policy.
-8. Prediction → freeze → observation → comparison workflow.
-9. Experimental V1/V2 design and fairness requirements.
-10. Evidence registry, claim mapping, and contradiction visibility.
-11. Dashboard, progress tracking, and export.
-12. Technical implementation and storage trade-offs.
-13. Testing results: K17 and Episode 3 suites and production builds.
-14. Actual qualitative findings from existing research records; quantitative findings pending.
-15. Ethics, limitations, and human oversight.
-16. Future scope: reviewed data entry, backend audit store, matched trials, and statistical analysis.
-17. Conclusion and research integrity commitments.
+1. Project introduction: AgentVersa as an educational, evidence-led study of agent behavior.
+2. Research scope and subject transition: historical Agent Versa Risk Analyst Version 1 versus active Lexora from Scenario 10.
+3. Why subject identity and source provenance matter in multi-agent behavioral research.
+4. Research questions: uncertainty, evidence handling, role adherence, fairness, access, and cooperation.
+5. Source records: frozen design, predictions, observations, scenario packets, and limitations.
+6. System architecture: repository records, versioned store, validation, metrics, dashboard, and JSON export.
+7. Subject-isolated dashboard: separate historical and active tracks, no mixed scores, and explicit unassigned records.
+8. Eight-dimension evaluation framework and missing-data safeguards.
+9. Prediction → freeze → observation → comparison workflow, including the Scenario 9 attribution boundary.
+10. Scenario 10 Lexora prediction: J45 limited inquiry forecast, frozen before outcome review.
+11. Evidence registry, claim mapping, contradictions, and human verification.
+12. V1/V2 experimental design and matched-run fairness requirements.
+13. Technical implementation, backwards-compatible local-store migration, and local-only storage trade-offs.
+14. Test coverage, including new track-isolation and invalid-data safeguards; distinguish previous verified baseline from pending latest validation.
+15. Actual qualitative findings from historical Risk Analyst records; Lexora-specific findings remain limited until more outcomes are observed.
+16. Ethics, limitations, and human oversight.
+17. Future scope: reviewed data-entry forms, authenticated backend, browser E2E tests, matched trials, and statistical analysis.
+18. Conclusion: a traceable research process that does not confuse predictions, observations, interpretations, or different agents.
