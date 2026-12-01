@@ -18,4 +18,19 @@ describe('research store', () => {
   it('surfaces storage write failures instead of reporting success', () => {
     expect(() => saveResearchStore(emptyResearchStore(), { setItem: () => { throw new Error('quota') } })).toThrow('could not be saved')
   })
+
+  it('adds the new Lexora records while migrating old Risk Analyst records without blending subjects', () => {
+    const migrated = normalizeResearchStore({
+      scenarios: [{ id: 'scenario-01', title: 'Scenario 1' }],
+      predictions: [{ id: 'legacy-prediction', scenarioId: 'scenario-03', status: 'Frozen' }],
+      evidence: [{ id: 'unassigned-evidence' }],
+    })
+
+    expect(migrated.scenarios.find((item) => item.id === 'scenario-01').trackId).toBe('risk-analyst-v1')
+    expect(migrated.scenarios.find((item) => item.id === 'scenario-10-lexora').trackId).toBe('lexora')
+    expect(migrated.predictions.find((item) => item.id === 'legacy-prediction').trackId).toBe('risk-analyst-v1')
+    expect(migrated.predictions.find((item) => item.id === 'prediction-scenario-10-lexora').status).toBe('Frozen')
+    expect(migrated.evidence.find((item) => item.id === 'unassigned-evidence').trackId).toBe('unassigned')
+    expect(migrated.schemaVersion).toBe(2)
+  })
 })
