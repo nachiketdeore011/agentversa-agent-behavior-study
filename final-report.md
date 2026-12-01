@@ -1,4 +1,6 @@
-# Final Report: Agent Behavior Study
+# Historical Final Report: Agent Versa Risk Analyst Behavior Study
+
+> **Research-track boundary:** This report documents the original Risk Analyst / Evidence Reviewer Version 1 research track. It does not describe Lexora. The active Lexora track begins at Scenario 10 and is documented separately; this historical report has not been retroactively rewritten.
 
 ## 1. Research Question
 
