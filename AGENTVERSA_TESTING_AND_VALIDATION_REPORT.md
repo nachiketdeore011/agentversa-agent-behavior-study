@@ -10,7 +10,7 @@
 - jsdom
 - Vite production builds
 
-## Tests executed
+## Previously verified baseline (before subject-isolation changes)
 
 ### K17 application
 
@@ -20,7 +20,7 @@
 
 The tests cover the existing K17 view, dashboard rendering, evaluation math, invalid scores, missing dimensions, comparison safeguards, frozen prediction preservation, malformed storage, persistence normalization, export metadata, and export environment failures.
 
-### Episode 3 application
+### Episode 3 application baseline
 
 - Existing test files: 1
 - Tests: 8 passed
