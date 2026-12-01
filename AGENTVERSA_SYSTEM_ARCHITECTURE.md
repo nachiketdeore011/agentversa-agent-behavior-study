@@ -37,7 +37,15 @@ Predictions can be frozen, which records a timestamp and revision while preservi
 
 The browser key `agentversa-research-platform-v1` stores JSON. `normalizeResearchStore` repairs malformed collection shapes and restores compatible defaults. Storage failures are not treated as successful writes. A production multi-user study should replace this prototype store with an authenticated, append-only research service.
 
-## 5. Security and integrity
+## 5. Research-subject isolation and migration
+
+Every structured record carries a `trackId`. The two seeded tracks are `risk-analyst-v1` (historical Version 1) and `lexora` (active from Scenario 10). Dashboard aggregation receives the selected track ID and filters scenarios, predictions, observations, evaluations, experiments, evidence, claims, mappings, and comparisons before calculating metrics.
+
+The Scenario 9 Lexora observation is retained as context but has no Lexora prediction counterpart. Scenario 10 has a frozen Lexora prediction and no actual observation yet. The aggregate historical prediction document is a source-document record, not an individual scenario prediction.
+
+Schema version 2 migration adds the new Lexora source records to an older browser store by record ID. Existing researcher-entered records are retained. Historical scenario, prediction, and observation records from the previous store are assigned to the historical Risk Analyst track; records whose subject cannot be established are marked `unassigned` and excluded from both subject-specific views.
+
+## 6. Security and integrity
 
 The UI renders text through Vue bindings, not unsafe HTML injection. Export is generated from the in-memory store and does not transmit data. Local storage is not confidential storage; researchers must not place sensitive personal or witness information in this prototype. Evidence verification and claim relationships remain explicit and auditable.
 
