@@ -1,16 +1,26 @@
 # AgentVersa Implementation Progress
 
-## Completed
+## Completed before the latest update
 
-- Audited the repository and verified the existing Vue apps and research records.
+- Audited the repository and verified the original Vue applications and research records.
 - Implemented the research model, local store, dashboard, metrics, and JSON export.
 - Added storage normalization, explicit export failures, a dedicated export service, and edge-case tests.
-- Created Tasks 7–9 architecture, quality, testing, research, developer, user, presentation, and completion documentation.
-- Executed K17 and Episode 3 test suites and production builds.
+- Created architecture, quality, testing, research, developer, user, presentation, and completion documentation.
+- The earlier verified baseline recorded 15 K17 tests and 8 Episode 3 tests passing, with successful production builds.
 
-## Current status
+## Latest update — subject-isolated research dashboard
 
-Tasks 7–9 are complete for the implemented prototype scope. K17 has 15 passing tests and a passing production build; Episode 3 has 8 passing tests and a passing production build. No fabricated research results were added.
+- Added separate historical Risk Analyst and active Lexora research tracks.
+- Added a research-subject selector; Lexora is the default view.
+- Added track-scoped metrics and scenario rows to prevent cross-agent score/count mixing.
+- Registered Scenario 9 as contextual Lexora observation only and Scenario 10 as a frozen Lexora prediction with no seeded outcome.
+- Added schema version 2 migration that preserves old browser records, merges new source records, and marks ambiguous structured records unassigned.
+- Prevented aggregate multi-scenario prediction source documents and incomplete comparisons from becoming misleading performance results.
+- Added five regression tests for migration, isolation, invalid scores, and missing comparison evidence.
+
+## Current validation status
+
+The updated K17 suite now contains 20 tests across five files. The latest suite and production build still need to be run; the earlier passing baseline predates the latest changes. No new behavioral outcome or quantitative research result has been fabricated.
 
 ## Remaining work
 
