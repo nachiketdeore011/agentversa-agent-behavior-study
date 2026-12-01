@@ -67,6 +67,13 @@ describe('K17 evidence review', () => {
     expect(wrapper.find('.research-dashboard').exists()).toBe(true)
     expect(wrapper.find('.research-dashboard').text()).toContain('AgentVersa Research Analytics Dashboard')
     expect(wrapper.find('.research-dashboard').text()).toContain('Not evaluated')
+    expect(wrapper.find('.research-dashboard').text()).toContain('Lexora')
+    expect(wrapper.findAll('.research-dashboard tbody tr')).toHaveLength(2)
+
+    await wrapper.find('.research-dashboard select').setValue('risk-analyst-v1')
+    expect(wrapper.findAll('.research-dashboard tbody tr')).toHaveLength(5)
+    expect(wrapper.find('.research-dashboard').text()).toContain('Historical — Agent Versa Risk Analyst')
+
     await wrapper.find('.dashboard-actions button').trigger('click')
   })
 })
