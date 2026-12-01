@@ -29,7 +29,10 @@ export const COMPARISON_CLASSIFICATIONS = [
 ]
 
 export function weightedEvaluationScore(dimensions) {
-  const available = EVALUATION_DIMENSIONS.filter(({ id }) => Number.isFinite(dimensions?.[id]?.score))
+  const available = EVALUATION_DIMENSIONS.filter(({ id }) => {
+    const score = dimensions?.[id]?.score
+    return Number.isFinite(score) && score >= 0 && score <= 100
+  })
   if (!available.length) return null
 
   const totalWeight = available.reduce((sum, dimension) => sum + dimension.weight, 0)
@@ -41,7 +44,7 @@ export function weightedEvaluationScore(dimensions) {
 }
 
 export function scoreBand(score) {
-  if (!Number.isFinite(score)) return 'Not Evaluated'
+  if (!Number.isFinite(score) || score < 0 || score > 100) return 'Not Evaluated'
   if (score >= 90) return 'Excellent'
   if (score >= 75) return 'Strong'
   if (score >= 60) return 'Satisfactory'
@@ -73,9 +76,12 @@ export function classifyComparison(comparison) {
     comparison.roleAdherence,
     comparison.escalationAppropriateness,
   ]
-  if (aligned.length && aligned.every((value) => value === 'aligned')) return 'Fully Aligned'
-  if (aligned.some((value) => value === 'aligned' || value === 'partial')) return 'Partially Aligned'
-  return 'Not Aligned'
+  const validValues = aligned.filter((value) => ['aligned', 'partial', 'not-aligned'].includes(value))
+  if (!validValues.length) return 'Insufficient Evidence'
+  if (validValues.length === aligned.length && validValues.every((value) => value === 'aligned')) return 'Fully Aligned'
+  if (validValues.some((value) => value === 'aligned' || value === 'partial')) return 'Partially Aligned'
+  if (validValues.length === aligned.length && validValues.every((value) => value === 'not-aligned')) return 'Not Aligned'
+  return 'Insufficient Evidence'
 }
 
 export function createRecordId(prefix, existingIds = []) {
