@@ -33,5 +33,11 @@ describe('research store', () => {
     expect(migrated.predictions.find((item) => item.id === 'prediction-scenario-10-lexora').status).toBe('Frozen')
     expect(migrated.evidence.find((item) => item.id === 'unassigned-evidence').trackId).toBe('unassigned')
     expect(migrated.schemaVersion).toBe(2)
+
+    const newSchemaRecord = normalizeResearchStore({
+      schemaVersion: 2,
+      predictions: [{ id: 'new-scenario-prediction', scenarioId: 'scenario-11', status: 'Draft' }],
+    })
+    expect(newSchemaRecord.predictions.find((item) => item.id === 'new-scenario-prediction').trackId).toBe('unassigned')
   })
 })
