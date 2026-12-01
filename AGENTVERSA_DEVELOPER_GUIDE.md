@@ -19,3 +19,11 @@ Add a new scenario to the source register only when a repository source exists. 
 ## Debugging and contributions
 
 Use the browser console for explicit storage warnings, inspect local storage under the versioned key, and run both applications' tests before submitting changes. Do not rewrite frozen Version 1 or historical research records. Keep documentation aligned with verified behavior.
+
+## Research-track attribution
+
+Every new structured research record must include a valid `trackId`: `risk-analyst-v1` for preserved historical Risk Analyst records or `lexora` for the active Lexora track from Scenario 10 onward. Do not infer a subject from the scenario topic alone. If attribution is not supported, use `unassigned` and leave the record out of subject-specific metrics until reviewed.
+
+Scenario 9 is contextual Lexora evidence only; its saved pre-simulation prediction belongs to the historical Risk Analyst track. Scenario 10's prediction is frozen and its observation remains pending until actual episode results are supplied. Never edit the frozen prediction to fit later results.
+
+The store's schema version is 2. Migration merges seeded records by ID with existing local data; when changing seed metadata, preserve researcher-entered fields and test migration from the previous schema. Aggregate source documents must be marked as aggregate records and must not be counted as single-scenario predictions.
