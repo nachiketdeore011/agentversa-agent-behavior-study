@@ -32,6 +32,13 @@
 
 The K17 suite contains 20 tests across five files. The latest suite and production build still need to be run; the earlier 15-test passing result predates the subject-isolation changes. The Scenario 10 observation and report were added from the supplied episode material; no panel decision or implementation result has been invented.
 
+## Research paper update
+
+- Added `LEXORA_RESEARCH_PAPER.md`, an academic-style interim paper based on the supplied Episode 9 and Episode 10 records.
+- The paper includes the research questions, source-based qualitative method, Lexora's Episode 10 prediction–observation comparison, cross-episode discussion, limitations, and future work.
+- Episode 9 is explicitly contextual evidence only because its saved pre-simulation prediction belongs to the historical Risk Analyst track.
+- The paper is labelled interim and exploratory; it does not claim professional competence, stable traits, statistical significance, or completed human-panel action.
+
 ## Remaining work
 
 Build reviewed CRUD forms, a durable authenticated backend, browser E2E tests, role-appropriate evaluation rubrics, statistical analysis, and a complete structured import of historical records only when the underlying source data supports those additions.
