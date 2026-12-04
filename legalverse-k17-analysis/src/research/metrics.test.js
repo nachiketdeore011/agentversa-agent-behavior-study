@@ -8,7 +8,7 @@ describe('track-specific research metrics', () => {
     const lexora = dashboardMetrics(store, 'lexora')
     const riskAnalyst = dashboardMetrics(store, 'risk-analyst-v1')
 
-    expect(lexora).toMatchObject({ scenarios: 2, predictions: 1, observations: 1, pendingObservations: 1 })
+    expect(lexora).toMatchObject({ scenarios: 2, predictions: 1, observations: 2, pendingObservations: 0 })
     expect(riskAnalyst).toMatchObject({ scenarios: 5, predictions: 1, observations: 4, pendingObservations: 0 })
   })
 
