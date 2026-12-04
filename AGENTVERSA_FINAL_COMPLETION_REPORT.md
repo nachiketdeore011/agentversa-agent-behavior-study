@@ -30,9 +30,12 @@ The repository contains a client-side research prototype and two companion Legal
 - The subject-isolation update adds five regression tests, bringing the K17 suite to 20 tests across five files.
 - **Current validation status:** the updated 20-test K17 suite and production build have not yet been executed. The earlier 15-test result is not evidence that the latest code has passed.
 
-## Research paper
+## Research papers
 
-An interim academic-style Lexora paper has been added in `LEXORA_RESEARCH_PAPER.md`. It covers the visible Episode 9 and Episode 10 records, with Scenario 10 as the single direct Lexora prediction–observation comparison. It remains exploratory and should be revised if additional episode materials, formal submission requirements, or supervisor feedback become available.
+- `LEXORA_RESEARCH_PAPER.md` is a focused exploratory paper on Lexora's Episodes 9 and 10.
+- `AGENTVERSA_FULL_PROJECT_RESEARCH_PAPER.md` is the integrated paper for the whole repository project. It covers the historical Risk Analyst track, the transition to Lexora, the scenario evidence-coverage audit, methodology, both case-review applications, the research dashboard, findings, limitations, and future work.
+
+Both papers are exploratory and should be revised if additional episode materials, formal submission requirements, or supervisor feedback become available.
 
 ## Remaining risks and work
 
