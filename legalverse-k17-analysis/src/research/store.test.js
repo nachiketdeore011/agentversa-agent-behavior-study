@@ -29,6 +29,8 @@ describe('research store', () => {
 
     expect(migrated.scenarios.find((item) => item.id === 'scenario-01').trackId).toBe('risk-analyst-v1')
     expect(migrated.scenarios.find((item) => item.id === 'scenario-10-lexora').trackId).toBe('lexora')
+    expect(migrated.scenarios.find((item) => item.id === 'scenario-10-lexora').observationStatus).toBe('Recorded')
+    expect(migrated.observations.find((item) => item.scenarioId === 'scenario-10-lexora').status).toBe('Recorded')
     expect(migrated.predictions.find((item) => item.id === 'legacy-prediction').trackId).toBe('risk-analyst-v1')
     expect(migrated.predictions.find((item) => item.id === 'prediction-scenario-10-lexora').status).toBe('Frozen')
     expect(migrated.evidence.find((item) => item.id === 'unassigned-evidence').trackId).toBe('unassigned')
