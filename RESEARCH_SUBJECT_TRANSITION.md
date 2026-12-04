@@ -18,6 +18,10 @@ The profile excerpt supplied by the researcher describes Lexora as helping peopl
 
 See [`agent-design/lexora-profile.md`](agent-design/lexora-profile.md) for the limited profile snapshot and source boundaries.
 
+## 1A. Latest selected-agent profile update
+
+A later “My Selected Agents” screenshot supplied on 2026-12-04 shows Lexora as **Active** with **11 of 11 scenarios completed**. The assigned role remains Legal Aid and Access Agent. This updates the latest visible profile status and progress; it does not change the effective subject transition or retroactively reassign earlier records. See the Lexora profile snapshot.
+
 ## 2. Historical research track — preserved
 
 The repository's original research subject remains a separate historical track:
