@@ -6,7 +6,7 @@ This repository documents an educational AgentVersa behavioral study across two 
 
 ### Active track from Scenario 10
 
-The active research subject from Scenario 10 onward is **Lexora — Legal Aid and Access Agent**, as identified in the researcher's supplied locked My Selected Agents profile. See [`RESEARCH_SUBJECT_TRANSITION.md`](RESEARCH_SUBJECT_TRANSITION.md) and [`agent-design/lexora-profile.md`](agent-design/lexora-profile.md). The available profile excerpt is incomplete and is not a full agent prompt or behavioral specification.
+The active research subject from Scenario 10 onward is **Lexora — Legal Aid and Access Agent**, as identified in the latest researcher-supplied My Selected Agents screenshot (Active; 11 of 11 scenarios completed). See [`RESEARCH_SUBJECT_TRANSITION.md`](RESEARCH_SUBJECT_TRANSITION.md) and [`agent-design/lexora-profile.md`](agent-design/lexora-profile.md). The available profile excerpt is incomplete and is not a full agent prompt or behavioral specification.
 
 ### Historical track through prior records
 
