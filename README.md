@@ -60,7 +60,8 @@ The findings below refer to the earlier Agent Versa Risk Analyst research track 
 - `predictions/lexora-scenario-predictions.md` — active Lexora predictions from Scenario 10 onward
 - `scenario-observations/` — scenario observations; Lexora files identify the selected subject explicitly
 - `LEXORA_INTERIM_RESEARCH_REPORT.md` — concise interim summary of Lexora findings through Scenario 10
-- `LEXORA_RESEARCH_PAPER.md` — academic-style exploratory paper on Lexora's Episode 9–10 decisions and Scenario 10 prediction comparison
+- `LEXORA_RESEARCH_PAPER.md` — focused paper on Lexora's Episode 9–10 behaviour
+- `AGENTVERSA_FULL_PROJECT_RESEARCH_PAPER.md` — integrated paper covering both research tracks, scenario evidence coverage, methodology, software architecture, results, limitations, and future work
 - `AGENTVERSA_TECHNICAL_AUDIT.md` — implementation audit and architecture boundaries
 - `AGENTVERSA_EVALUATION_ENGINE.md` — proposed scoring dimensions, validation, and weighting
 - `AGENTVERSA_PREDICTION_OBSERVATION_SYSTEM.md` — prediction freezing and comparison rules
