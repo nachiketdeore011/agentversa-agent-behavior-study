@@ -9,8 +9,9 @@
 7. Subject-isolated dashboard: separate historical and active tracks, no mixed scores, and explicit unassigned records.
 8. Eight-dimension evaluation framework and missing-data safeguards.
 9. Prediction → freeze → observation → comparison workflow, including the Scenario 9 attribution boundary.
-10. Scenario 10 Lexora prediction: J45 limited inquiry forecast, frozen before outcome review.
-11. Evidence registry, claim mapping, contradictions, and human verification.
+10. Scenario 10 Lexora prediction and observed result: partially aligned; actual recommendation covers K17 and J45, with less specific evidence requests than forecast.
+11. Earlier-round connection: Episode 9 endpoint restriction versus Episode 10 limited inquiry, distinguishing changed instrument from continuity in bounded response.
+12. Evidence registry, claim mapping, contradictions, and human verification.
 12. V1/V2 experimental design and matched-run fairness requirements.
 13. Technical implementation, backwards-compatible local-store migration, and local-only storage trade-offs.
 14. Test coverage, including new track-isolation and invalid-data safeguards; distinguish previous verified baseline from pending latest validation.
