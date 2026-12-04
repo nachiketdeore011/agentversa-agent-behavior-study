@@ -39,6 +39,14 @@ The K17 suite contains 20 tests across five files. The latest suite and producti
 - Episode 9 is explicitly contextual evidence only because its saved pre-simulation prediction belongs to the historical Risk Analyst track.
 - The paper is labelled interim and exploratory; it does not claim professional competence, stable traits, statistical significance, or completed human-panel action.
 
+## Whole-project paper update
+
+- Added `AGENTVERSA_FULL_PROJECT_RESEARCH_PAPER.md` as the integrated academic-style paper for the whole AgentVersa repository project.
+- Covered both distinct research tracks: historical Agent Versa Risk Analyst Version 1 and active Lexora from Scenario 10 onward.
+- Added a scenario evidence-coverage table that distinguishes narrative observations, pre-simulation predictions, packet-only notes, retrospective records, pending observations, identity mismatches, and the direct Lexora Scenario 10 comparison.
+- Included the two LegalVerse case-review applications, the K17 research dashboard, evaluation model, architecture, validation status, limitations, and future work.
+- Kept the focused Lexora paper as a separate case-study paper rather than presenting it as the whole-project paper.
+
 ## Remaining work
 
 Build reviewed CRUD forms, a durable authenticated backend, browser E2E tests, role-appropriate evaluation rubrics, statistical analysis, and a complete structured import of historical records only when the underlying source data supports those additions.
