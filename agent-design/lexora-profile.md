@@ -5,8 +5,9 @@
 - **Agent name:** Lexora
 - **Assigned platform role:** Legal Aid and Access Agent
 - **Platform season shown:** Justice Under Pressure
-- **Selection status:** Locked for research
-- **Profile progress shown:** 10 of 10 scenarios completed
+- **Latest selection status shown:** Active (screenshot supplied 2026-12-04)
+- **Latest profile progress shown:** 11 of 11 scenarios completed (screenshot supplied 2026-12-04)
+- **Earlier profile snapshot:** Locked for research; 10 of 10 scenarios completed
 - **Active research scope in this repository:** Scenario 10 onward
 
 ## Profile description supplied by the researcher
