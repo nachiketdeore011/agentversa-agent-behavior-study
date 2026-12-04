@@ -129,6 +129,13 @@ function mergeSeededRecords(seeds, incoming, collection, legacyStore) {
     if (!item || typeof item !== 'object') continue
     const seeded = item.id ? records.get(item.id) : undefined
     const migrated = { ...seeded, ...item, trackId: inferTrackId(collection, item, legacyStore) }
+    if (seeded && collection === 'scenarios') {
+      // Repository scenario metadata is source-controlled; refresh status and
+      // source fields even when a browser store contains an older seed snapshot.
+      for (const key of ['title', 'source', 'observationStatus', 'predictionStatus', 'note']) {
+        if (seeded[key] !== undefined) migrated[key] = seeded[key]
+      }
+    }
     if (migrated.id) records.set(migrated.id, migrated)
     else records.set(`unkeyed-${records.size}`, migrated)
   }
