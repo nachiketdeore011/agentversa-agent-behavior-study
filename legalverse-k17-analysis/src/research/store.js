@@ -39,8 +39,8 @@ const documentedScenarios = [
     title: 'Scenario 10 — The Human Review Dossier',
     source: 'scenario-observations/lexora-scenario-10.md',
     predictionStatus: 'Frozen',
-    observationStatus: 'Awaiting Simulation',
-    note: 'Lexora prediction is recorded separately. No Scenario 10 outcome is seeded.',
+    observationStatus: 'Recorded',
+    note: 'Episode 10 results are recorded in scenario-observations/lexora-scenario-10.md. The frozen prediction remains preserved.',
   },
 ]
 
