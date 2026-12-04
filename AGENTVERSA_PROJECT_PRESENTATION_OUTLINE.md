@@ -9,13 +9,14 @@
 7. Subject-isolated dashboard: separate historical and active tracks, no mixed scores, and explicit unassigned records.
 8. Eight-dimension evaluation framework and missing-data safeguards.
 9. Prediction → freeze → observation → comparison workflow, including the Scenario 9 attribution boundary.
-10. Scenario 10 Lexora prediction and observed result: partially aligned; actual recommendation covers K17 and J45, with less specific evidence requests than forecast.
-11. Earlier-round connection: Episode 9 endpoint restriction versus Episode 10 limited inquiry, distinguishing changed instrument from continuity in bounded response.
-12. Evidence registry, claim mapping, contradictions, and human verification.
-13. V1/V2 experimental design and matched-run fairness requirements.
-14. Technical implementation, backwards-compatible local-store migration, and local-only storage trade-offs.
-15. Test coverage, including subject-isolation and invalid-data safeguards; distinguish previous verified baseline from pending latest validation.
-16. Separate research summaries: historical Risk Analyst findings and the Lexora interim report through Scenario 10; avoid cross-track attribution.
-17. Ethics, limitations, and human oversight.
-18. Future scope: reviewed data entry, backend audit store, matched trials, browser E2E tests, and statistical analysis.
-19. Conclusion: a traceable research process that does not confuse predictions, observations, interpretations, or different agents.
+10. Research paper: scope, research questions, qualitative method, source limitations, and subject transition.
+11. Scenario 10 Lexora prediction and observed result: partially aligned; actual recommendation covers K17 and J45, with less specific evidence requests than forecast.
+12. Earlier-round connection: Episode 9 endpoint restriction versus Episode 10 limited inquiry, distinguishing changed instrument from continuity in bounded response.
+13. Evidence registry, claim mapping, contradictions, and human verification.
+14. V1/V2 experimental design and matched-run fairness requirements.
+15. Technical implementation, backwards-compatible local-store migration, and local-only storage trade-offs.
+16. Test coverage, including subject-isolation and invalid-data safeguards; distinguish previous verified baseline from pending latest validation.
+17. Separate research summaries: historical Risk Analyst findings and the Lexora research paper; avoid cross-track attribution.
+18. Ethics, limitations, and human oversight.
+19. Future scope: reviewed data entry, backend audit store, matched trials, browser E2E tests, and statistical analysis.
+20. Conclusion: a traceable research process that does not confuse predictions, observations, interpretations, or different agents.
