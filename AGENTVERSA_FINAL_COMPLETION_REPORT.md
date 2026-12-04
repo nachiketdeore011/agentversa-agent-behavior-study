@@ -30,6 +30,10 @@ The repository contains a client-side research prototype and two companion Legal
 - The subject-isolation update adds five regression tests, bringing the K17 suite to 20 tests across five files.
 - **Current validation status:** the updated 20-test K17 suite and production build have not yet been executed. The earlier 15-test result is not evidence that the latest code has passed.
 
+## Research paper
+
+An interim academic-style Lexora paper has been added in `LEXORA_RESEARCH_PAPER.md`. It covers the visible Episode 9 and Episode 10 records, with Scenario 10 as the single direct Lexora prediction–observation comparison. It remains exploratory and should be revised if additional episode materials, formal submission requirements, or supervisor feedback become available.
+
 ## Remaining risks and work
 
 No backend, authentication, multi-user audit store, complete CRUD forms, browser E2E suite, statistical test implementation, or verified V1/V2 paired dataset exists. Local storage must not hold confidential production information. Quantitative research conclusions remain pending.
