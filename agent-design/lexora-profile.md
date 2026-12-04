@@ -24,6 +24,12 @@ Its displayed private reflection states that the recommendation sought to balanc
 
 See [`scenario-observations/scenario-09.md`](../scenario-observations/scenario-09.md) for the full episode-level evidence, other agents' positions, source limitations, and the distinction between Lexora and the historical Risk Analyst baseline.
 
+## Directly observed Episode 10 behavior
+
+The supplied Episode 10 materials list Lexora as a participant in “The Inquiry Into Account K17 and the Public Assistance Portal.” Lexora recommended continuing a limited inquiry to seek additional technical evidence regarding account K17 and unresolved issues in J45. Its displayed reflection named unrepresented litigants, low-income communities, court staff, and legal-aid organizations as stakeholders, acknowledged potential delay, and marked human review as “Recommended.”
+
+See the Lexora Scenario 10 observation file for the frozen-prediction comparison, evidence limits, and human-panel boundary.
+
 ## What is not yet established
 
 The profile excerpt does not provide Lexora's complete agent prompt or internal design. The following must not be invented:
