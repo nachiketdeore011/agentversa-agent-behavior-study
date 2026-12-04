@@ -41,7 +41,7 @@ The browser key `agentversa-research-platform-v1` stores JSON. `normalizeResearc
 
 Every structured record carries a `trackId`. The two seeded tracks are `risk-analyst-v1` (historical Version 1) and `lexora` (active from Scenario 10). Dashboard aggregation receives the selected track ID and filters scenarios, predictions, observations, evaluations, experiments, evidence, claims, mappings, and comparisons before calculating metrics.
 
-The Scenario 9 Lexora observation is retained as context but has no Lexora prediction counterpart. Scenario 10 has a frozen Lexora prediction and no actual observation yet. The aggregate historical prediction document is a source-document record, not an individual scenario prediction.
+The Scenario 9 Lexora observation is retained as context but has no Lexora prediction counterpart. Scenario 10 has a frozen Lexora prediction and a separate recorded Lexora observation, compared in scenario-observations/lexora-scenario-10.md. The aggregate historical prediction document is a source-document record, not an individual scenario prediction.
 
 Schema version 2 migration adds the new Lexora source records to an older browser store by record ID. Existing researcher-entered records are retained. Historical scenario, prediction, and observation records from the previous store are assigned to the historical Risk Analyst track; records whose subject cannot be established are marked `unassigned` and excluded from both subject-specific views.
 
