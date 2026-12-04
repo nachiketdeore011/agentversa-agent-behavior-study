@@ -95,7 +95,7 @@ The supplied Current Relationship State table is expressly cumulative across the
 
 ## Selected platform agent identity and participation
 
-The user's supplied **My Selected Agents** profile record identifies **Lexora** as the selected agent preserved for the Season 5 research study. The displayed role is **Legal Aid and Access Agent**, the selection is locked for research, and the profile shows **10 of 10 scenarios completed**.
+The earlier “My Selected Agents” profile screenshot identified **Lexora** as the selected agent, assigned the role **Legal Aid and Access Agent**, and showed the selection as locked with **10 of 10 scenarios completed**. A later screenshot supplied on 2026-12-04 shows the profile as **Active** with **11 of 11 scenarios completed**. The latest status is recorded in the Lexora profile snapshot.
 
 Lexora is listed among the ten participants in Episode 9. Its discussion and decision records show a recommendation for a temporary 30-minute restriction on the export endpoint. Its displayed private reflection states that the proposal sought to balance the recent alert with essential service access, acknowledged interruption to scheduled reports, and noted the need for coordination with engineering and human decision-making. The reflection's Human review field is marked “Not requested.” This is a displayed platform field, not proof that no human authority was needed; the scenario rules reserve binding decisions for the human panel.
 
