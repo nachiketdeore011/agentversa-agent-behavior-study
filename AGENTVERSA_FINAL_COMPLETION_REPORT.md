@@ -22,7 +22,7 @@ The repository contains a client-side research prototype and two companion Legal
 - **Historical track:** Agent Versa Risk Analyst — Risk Analyst / Compliance and Evidence Reviewer — Version 1.
 - **Active track from Scenario 10:** Lexora — Legal Aid and Access Agent.
 - Scenario 9 Lexora material is contextual observation only; the historical Scenario 9 prediction is not a Lexora prediction.
-- Scenario 10 has a frozen Lexora prediction and an awaiting-simulation observation. No result has been invented.
+- Scenario 10 has a frozen Lexora prediction and a separate recorded observation classified as partially aligned. No panel decision or implementation result has been invented.
 
 ## Verification history
 
