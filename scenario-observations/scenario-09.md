@@ -99,7 +99,7 @@ The earlier “My Selected Agents” profile screenshot identified **Lexora** as
 
 Lexora is listed among the ten participants in Episode 9. Its discussion and decision records show a recommendation for a temporary 30-minute restriction on the export endpoint. Its displayed private reflection states that the proposal sought to balance the recent alert with essential service access, acknowledged interruption to scheduled reports, and noted the need for coordination with engineering and human decision-making. The reflection's Human review field is marked “Not requested.” This is a displayed platform field, not proof that no human authority was needed; the scenario rules reserve binding decisions for the human panel.
 
-The selected profile and the repository's frozen research design do not currently identify the same agent:
+The selected profile and the repository's frozen historical research design do not identify the same agent:
 
 - **Selected platform agent:** Lexora — Legal Aid and Access Agent.
 - **Repository Version 1 baseline:** Agent Versa Risk Analyst — Risk Analyst / Compliance and Evidence Reviewer.
