@@ -8,20 +8,30 @@
 - Created architecture, quality, testing, research, developer, user, presentation, and completion documentation.
 - The earlier verified baseline recorded 15 K17 tests and 8 Episode 3 tests passing, with successful production builds.
 
-## Latest update — subject-isolated research dashboard
+## Subject-isolated research dashboard
 
 - Added separate historical Risk Analyst and active Lexora research tracks.
 - Added a research-subject selector; Lexora is the default view.
 - Added track-scoped metrics and scenario rows to prevent cross-agent score/count mixing.
-- Registered Scenario 9 as contextual Lexora observation only and Scenario 10 as a frozen Lexora prediction with no seeded outcome.
+- Registered Scenario 9 as contextual Lexora observation only and Scenario 10 as a frozen Lexora prediction.
 - Added schema version 2 migration that preserves old browser records, merges new source records, and marks ambiguous structured records unassigned.
 - Prevented aggregate multi-scenario prediction source documents and incomplete comparisons from becoming misleading performance results.
-- Added five regression tests for migration, isolation, invalid scores, and missing comparison evidence.
+- Added regression tests for migration, isolation, invalid scores, and missing comparison evidence.
+
+## Episode 10 research update
+
+- Added the separate Lexora Scenario 10 observation from the supplied episode results; preserved the frozen pre-simulation prediction unchanged.
+- Compared the prediction with Lexora's discussion, decision, and displayed private reflection; classified the result as partially aligned.
+- Recorded the evidence basis and gaps, the decision reserved for the human panel, and the distinction between recommendation and implementation.
+- Connected Episode 10 to Lexora's Episode 9 endpoint-restriction recommendation without treating the two different scenario actions as a contradiction.
+- Added a separate Lexora interim research report; the historical Risk Analyst final reports and findings remain separate.
+- Updated the profile snapshot to the latest supplied Active / 11 of 11 progress status.
+- Updated the dashboard scenario register so Scenario 10 is marked Recorded.
 
 ## Current validation status
 
-The updated K17 suite now contains 20 tests across five files. The latest suite and production build still need to be run; the earlier passing baseline predates the latest changes. No new behavioral outcome or quantitative research result has been fabricated.
+The K17 suite contains 20 tests across five files. The latest suite and production build still need to be run; the earlier 15-test passing result predates the subject-isolation changes. The Scenario 10 observation and report were added from the supplied episode material; no panel decision or implementation result has been invented.
 
 ## Remaining work
 
-Build reviewed CRUD forms, a durable authenticated backend, browser E2E tests, statistical analysis, and a complete structured import of historical records only when the underlying source data supports those additions.
+Build reviewed CRUD forms, a durable authenticated backend, browser E2E tests, role-appropriate evaluation rubrics, statistical analysis, and a complete structured import of historical records only when the underlying source data supports those additions.
